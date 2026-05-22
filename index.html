@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم سلطانة - Sultana Restaurant</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="سلطانة"  style="background: transparent;" >
+                <span>سلطانة</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">الرئيسية</a></li>
+                <li><a href="menu.html">القائمة</a></li>
+                <li><a href="packs.html">الباقات</a></li>
+                <li><a href="reservation.html">الحجز</a></li>
+                <li><a href="contact.html">اتصل بنا</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="cart.html" class="btn btn-accent">🛒 <span id="cart-count">0</span></a>
+                <div id="auth-buttons">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>مطعم سلطانة</h1>
+            <h2>Sultana Restaurant</h2>
+            <p>أشهى المأكولات التونسية التقليدية بأجود المكونات وأبهى النكهات</p>
+            <div class="hero-buttons">
+                <a href="menu.html" class="btn btn-secondary" style="background:var(--cream);color:var(--primary);">تصفح القائمة</a>
+                <a href="reservation.html" class="btn btn-secondary">احجز طاولة</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">أشهر أطباقنا</h2>
+        <div id="popular-dishes" class="cards-grid">
+            <div class="loading"><div class="spinner"></div><p>جاري التحميل...</p></div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="features-grid">
+            <div>
+                <div class="feature-icon">🍽️</div>
+                <h3>أطباق تقليدية</h3>
+                <p>مأكولات تونسية أصيلة بوصفات عائلية</p>
+            </div>
+            <div>
+                <div class="feature-icon">🚚</div>
+                <h3>توصيل سريع</h3>
+                <p>نوصل طلبك إلى باب منزلك</p>
+            </div>
+            <div>
+                <div class="feature-icon">📅</div>
+                <h3>حجز الطاولات</h3>
+                <p>احجز طاولتك مسبقاً بسهولة</p>
+            </div>
+            <div>
+                <div class="feature-icon">⭐</div>
+                <h3>جودة عالية</h3>
+                <p>مكونات طازجة يومياً</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <h3>مطعم سلطانة</h3>
+                <p>أشهى المأكولات التونسية التقليدية في أجواء عائلية مميزة</p>
+            </div>
+            <div>
+                <h3>تواصل معنا</h3>
+                <p>📍 تونس العاصمة</p>
+                <p>📞 +216 71 123 456</p>
+                <p>✉️ contact@sultana.tn</p>
+            </div>
+            <div>
+                <h3>ساعات العمل</h3>
+                <p>السبت - الخميس: 11:00 - 23:00</p>
+                <p>الجمعة: 12:00 - 23:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 مطعم سلطانة - جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        // Update auth buttons
+        document.addEventListener('DOMContentLoaded', () => {
+            const authBtns = document.getElementById('auth-buttons');
+            if (isLoggedIn()) {
+                const user = getUser();
+                authBtns.innerHTML = `
+                    <a href="profile.html" class="btn btn-secondary">حسابي</a>
+                    ${isAdmin() ? '<a href="admin/dashboard.html" class="btn btn-accent">لوحة التحكم</a>' : ''}
+                    <button onclick="logout()" class="btn btn-secondary">خروج</button>
+                `;
+            } else {
+                authBtns.innerHTML = `
+                    <a href="login.html" class="btn btn-secondary">تسجيل الدخول</a>
+                    <a href="register.html" class="btn btn-accent">حساب جديد</a>
+                `;
+            }
+            
+            // Load popular dishes
+            apiCall('dishes', 'popular').then(res => {
+                const container = document.getElementById('popular-dishes');
+                if (res.success && res.data.length > 0) {
+                    container.innerHTML = res.data.map(d => `
+                        <div class="card">
+                            <div class="card-img">🍽️</div>
+                            <div class="card-body">
+                                <h3 class="card-title">${d.name_ar}</h3>
+                                <p class="card-subtitle">${d.name_fr}</p>
+                                <p class="card-price">${parseFloat(d.price).toFixed(2)} د.ت</p>
+                                <button class="btn btn-primary" onclick='addToCart({id:${d.id},type:"dish",name:"${d.name_ar}",price:${d.price}})' style="width:100%;">أضف للسلة</button>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    container.innerHTML = '<p>لا توجد أطباق حالياً</p>';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

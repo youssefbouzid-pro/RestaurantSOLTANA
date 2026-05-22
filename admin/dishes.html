@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأطباق - لوحة التحكم</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <img src="../assets/logo.png" alt="سلطانة">
+                <h2>لوحة التحكم</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html">📊 الإحصائيات</a></li>
+                <li><a href="dishes.html" class="active">🍽️ الأطباق</a></li>
+                <li><a href="orders.html">📦 الطلبات</a></li>
+                <li><a href="reservations.html">📅 الحجوزات</a></li>
+                <li><a href="../index.html"> الموقع</a></li>
+                <li><a href="#" onclick="logout()">🚪 خروج</a></li>
+            </ul>
+        </aside>
+
+        <main class="admin-main">
+            <div class="admin-header">
+                <h1>إدارة الأطباق</h1>
+                <button class="btn btn-primary" onclick="addDish()">+ إضافة طبق</button>
+            </div>
+            
+            <div class="admin-card">
+                <div id="admin-dishes">
+                    <div class="loading"><div class="spinner"></div></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../js/app.js"></script>
+    <script src="../js/admin.js"></script>
+</body>
+</html>

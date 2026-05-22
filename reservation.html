@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز طاولة - مطعم سلطانة</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><img src="assets/logo.png" alt="سلطانة"><span>سلطانة</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="menu.html">القائمة</a></li>
+                <li><a href="reservation.html" class="active">الحجز</a></li>
+            </ul>
+            <div class="nav-actions"><a href="cart.html" class="btn btn-accent">🛒 <span id="cart-count">0</span></a></div>
+        </div>
+    </nav>
+
+    <section class="section" style="max-width:600px;">
+        <h2 class="section-title">حجز طاولة</h2>
+        
+        <div class="admin-card">
+            <form id="reservationForm">
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <input type="text" id="guest_name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="guest_email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف</label>
+                    <input type="tel" id="guest_phone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>التاريخ</label>
+                    <input type="date" id="reservation_date" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>الوقت</label>
+                    <input type="time" id="reservation_time" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>عدد الأشخاص</label>
+                    <input type="number" id="number_of_guests" class="form-control" min="1" max="20" required>
+                </div>
+                <div class="form-group">
+                    <label>تفضيل الطاولة</label>
+                    <select id="table_preference" class="form-control">
+                        <option value="">بدون تفضيل</option>
+                        <option value="indoor">داخلي</option>
+                        <option value="outdoor">خارجي</option>
+                        <option value="vip">VIP</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>طلبات خاصة</label>
+                    <textarea id="special_requests" class="form-control" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;padding:15px;font-size:1.1rem;">حجز الطاولة</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-bottom"><p>© 2026 مطعم سلطانة</p></div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/reservation.js"></script>
+</body>
+</html>

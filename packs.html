@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الباقات اليومية - مطعم سلطانة</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><img src="assets/logo.png" alt="سلطانة"><span>سلطانة</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="menu.html">القائمة</a></li>
+                <li><a href="packs.html" class="active">الباقات</a></li>
+                <li><a href="reservation.html">الحجز</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="cart.html" class="btn btn-accent">🛒 <span id="cart-count">0</span></a>
+                <div id="auth-buttons"></div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section">
+        <h2 class="section-title">الباقات اليومية</h2>
+        <div id="packs-grid" class="cards-grid">
+            <div class="loading"><div class="spinner"></div><p>جاري التحميل...</p></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-bottom"><p>© 2026 مطعم سلطانة</p></div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/cart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Auth buttons
+            const authBtns = document.getElementById('auth-buttons');
+            if (isLoggedIn()) {
+                const user = getUser();
+                authBtns.innerHTML = `<a href="profile.html" class="btn btn-secondary">حسابي</a>${isAdmin()?'<a href="admin/dashboard.html" class="btn btn-accent">لوحة التحكم</a>':''}<button onclick="logout()" class="btn btn-secondary">خروج</button>`;
+            } else {
+                authBtns.innerHTML = `<a href="login.html" class="btn btn-secondary">تسجيل الدخول</a>`;
+            }
+            
+            // Load packs
+            const res = await apiCall('packs', 'getAll');
+            const container = document.getElementById('packs-grid');
+            
+            if (res.success && res.data.length > 0) {
+                container.innerHTML = res.data.map(p => `
+                    <div class="card">
+                        <div class="card-img" style="background:linear-gradient(135deg,#780000,#C1121F);">🎁</div>
+                        <div class="card-body">
+                            <h3 class="card-title">${p.name_ar}</h3>
+                            <p class="card-subtitle">${p.name_fr}</p>
+                            <p style="color:#666;">${p.description_fr || ''}</p>
+                            <p>👥 ${p.servings} أشخاص</p>
+                            ${p.items && p.items.length > 0 ? '<p style="font-size:0.85rem;margin:10px 0;">يتضمن: ' + p.items.map(i => i.name_ar).join('، ') + '</p>' : ''}
+                            <p class="card-price">${parseFloat(p.price).toFixed(2)} د.ت</p>
+                            <button class="btn btn-primary" onclick='addToCart({id:${p.id},type:"pack",name:"${p.name_ar}",price:${p.price}})' style="width:100%;">أضف للسلة</button>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                container.innerHTML = '<div class="empty-state"><h3>لا توجد باقات حالياً</h3></div>';
+            }
+        });
+    </script>
+</body>
+</html>

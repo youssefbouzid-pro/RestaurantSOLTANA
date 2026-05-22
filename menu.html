@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>القائمة - مطعم سلطانة</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="سلطانة"><span>سلطانة</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="menu.html" class="active">القائمة</a></li>
+                <li><a href="packs.html">الباقات</a></li>
+                <li><a href="reservation.html">الحجز</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="cart.html" class="btn btn-accent">🛒 <span id="cart-count">0</span></a>
+                <div id="auth-buttons"></div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section">
+        <h2 class="section-title">قائمة الطعام</h2>
+        <div id="category-filters" style="text-align:center;margin-bottom:30px;"></div>
+        <div id="dishes-grid" class="cards-grid">
+            <div class="loading"><div class="spinner"></div><p>جاري التحميل...</p></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-bottom"><p>© 2026 مطعم سلطانة</p></div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/menu.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const authBtns = document.getElementById('auth-buttons');
+            if (isLoggedIn()) {
+                const user = getUser();
+                authBtns.innerHTML = `<a href="profile.html" class="btn btn-secondary">حسابي</a>${isAdmin()?'<a href="admin/dashboard.html" class="btn btn-accent">لوحة التحكم</a>':''}<button onclick="logout()" class="btn btn-secondary">خروج</button>`;
+            } else {
+                authBtns.innerHTML = `<a href="login.html" class="btn btn-secondary">تسجيل الدخول</a>`;
+            }
+        });
+    </script>
+</body>
+</html>

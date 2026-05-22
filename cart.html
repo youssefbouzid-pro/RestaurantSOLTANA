@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السلة - مطعم سلطانة</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo"><img src="assets/logo.png" alt="سلطانة"><span>سلطانة</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">الرئيسية</a></li>
+                <li><a href="menu.html">القائمة</a></li>
+                <li><a href="packs.html">الباقات</a></li>
+                <li><a href="cart.html" class="active">السلة</a></li>
+            </ul>
+            <div class="nav-actions"><a href="profile.html" class="btn btn-secondary">حسابي</a></div>
+        </div>
+    </nav>
+
+    <section class="section">
+        <h2 class="section-title">سلة المشتريات</h2>
+        <div id="cart-items"></div>
+        
+        <div id="checkout-section" style="max-width:500px;margin:30px auto;">
+            <div class="cart-total">الإجمالي: <span id="cart-total">0.00 د.ت</span></div>
+            
+            <div class="admin-card" style="margin-top:20px;">
+                <h3>معلومات التوصيل</h3>
+                <div class="form-group">
+                    <label>عنوان التوصيل</label>
+                    <input type="text" id="delivery-address" class="form-control" placeholder="أدخل عنوانك">
+                </div>
+                <div class="form-group">
+                    <label>ملاحظات</label>
+                    <textarea id="order-notes" class="form-control" rows="3" placeholder="ملاحظات إضافية"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>طريقة الدفع</label>
+                    <select id="payment-method" class="form-control">
+                        <option value="cash">نقداً عند الاستلام</option>
+                        <option value="card">بطاقة بنكية</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="placeOrder()" style="width:100%;padding:15px;font-size:1.1rem;">تأكيد الطلب</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-bottom"><p>© 2026 مطعم سلطانة</p></div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/cart.js"></script>
+</body>
+</html>
